@@ -33,7 +33,7 @@ sleep 1
 echo Done !
 echo " "
 echo Setting up SWAP filesystem for swap part. and swapon it !
-mk.swap $sdX2 && swapon $sdX2 
+mkswap $sdX2 && swapon $sdX2 
 sleep 1
 echo Done !
 echo " "
@@ -59,20 +59,7 @@ genfstab -U /mnt >> /mnt/etc/fstab
 echo Done !
 echo " "
 echo "Preparing entering in archchroot session..."
-echo "idevicepair tentative connection 1..."
-idevicepair pair
-echo "sleep for you to trust the device on your iphone..."
-sleep 7
-idevicepair pair
-idevicepair validate
-pacman -Sy ifuse
-ifuse --list-apps
-mkdir /DuckDuckGo
-ifuse --documents "com.duckduckgo.mobile.ios" /DuckDuckGo
-rsync -r --progress /DuckDuckGo/"06 Scripts"/archchroot-script.sh /mnt
-echo archchroot script hs been well copied !!!
-sleep 4
-
+cp archchrootScript.sh /mnt
 echo Entering in chroot session...
 arch-chroot /mnt
 
